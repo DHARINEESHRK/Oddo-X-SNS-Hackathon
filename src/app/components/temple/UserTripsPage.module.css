@@ -1,0 +1,398 @@
+.container {
+    padding: calc(72px + var(--space-2xl)) var(--space-xl) var(--space-2xl);
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+}
+
+.pageTag {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.pageTitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: var(--space-xs);
+    letter-spacing: -0.02em;
+}
+
+.createButton {
+    padding: var(--space-sm) var(--space-xl);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-inverse);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    box-shadow: var(--shadow-accent);
+    transition: all var(--transition-base);
+}
+
+.createButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-xs);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tab:hover {
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+}
+
+.tabActive {
+    color: var(--accent);
+    background: var(--accent-muted);
+}
+
+.tabCount {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    color: var(--text-muted);
+}
+
+.tabActive .tabCount {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--accent);
+}
+
+.tabIndicator {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: var(--radius-full);
+}
+
+/* Trips Grid */
+.tripsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--space-lg);
+}
+
+.tripCard {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: all var(--transition-base);
+}
+
+.tripCard:hover {
+    border-color: var(--accent-muted);
+    box-shadow: var(--shadow-lg);
+}
+
+.cardImage {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.cardImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.tripCard:hover .cardImage img {
+    transform: scale(1.05);
+}
+
+.cardOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(15, 23, 42, 0.5) 100%);
+}
+
+.statusBadge {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    padding: var(--space-xs) var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.statusOngoing {
+    background: var(--success);
+    color: var(--text-inverse);
+}
+
+.statusUpcoming {
+    background: var(--accent);
+    color: var(--text-inverse);
+}
+
+.statusCompleted {
+    background: var(--slate);
+    color: var(--text-inverse);
+}
+
+.quickActions {
+    position: absolute;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.quickAction {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.quickAction:hover {
+    background: var(--accent-muted);
+    color: var(--accent);
+}
+
+.deleteAction:hover {
+    background: var(--error-light);
+    color: var(--error);
+}
+
+/* Card Content */
+.cardContent {
+    padding: var(--space-md);
+}
+
+.tripName {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.tripMeta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+/* Progress Bar */
+.progressContainer {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
+}
+
+.progressLabel {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+}
+
+.progressLabel span:last-child {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.progressBar {
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--teal) 100%);
+    border-radius: var(--radius-full);
+}
+
+/* Rating */
+.ratingContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
+}
+
+.ratingLabel {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+}
+
+.starFilled {
+    color: var(--warning);
+}
+
+.starEmpty {
+    color: var(--bg-tertiary);
+}
+
+/* Card Footer */
+.cardFooter {
+    padding: 0 var(--space-md) var(--space-md);
+}
+
+.viewButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    width: 100%;
+    padding: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-muted);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.viewButton:hover {
+    background: var(--accent);
+    color: var(--text-inverse);
+}
+
+/* Empty State */
+.emptyState {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-xl);
+}
+
+.emptyIcon {
+    font-size: 3rem;
+    margin-bottom: var(--space-lg);
+    opacity: 0.5;
+}
+
+.emptyTitle {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.emptyText {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-lg);
+}
+
+.emptyButton {
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-inverse);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: calc(72px + var(--space-lg)) var(--space-md) var(--space-lg);
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .createButton {
+        width: 100%;
+        text-align: center;
+    }
+
+    .tripsGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,350 @@
+### GlobeTrotter API Test Collection
+### Use with VS Code REST Client extension or import to Postman
+### Base URL: http://localhost:5000/api
+
+@baseUrl = http://localhost:5000/api
+@contentType = application/json
+
+# Variables (updated after login)
+@accessToken = 
+@refreshToken = 
+@tripId = 
+@stopId = 
+
+###############################################
+# 1. HEALTH CHECK
+###############################################
+
+### Check API Status
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+###############################################
+# 2. AUTHENTICATION
+###############################################
+
+### 2.1 Register New User
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+    "email": "traveler@globetrotter.com",
+    "password": "Travel2026!",
+    "full_name": "Alex Traveler",
+    "phone": "+1234567890"
+}
+
+### 2.2 Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+    "email": "traveler@globetrotter.com",
+    "password": "Travel2026!"
+}
+
+### 2.3 Get Current User Profile
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{accessToken}}
+
+### 2.4 Refresh Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: {{contentType}}
+
+{
+    "refreshToken": "{{refreshToken}}"
+}
+
+###############################################
+# 3. TRIPS
+###############################################
+
+### 3.1 Create New Trip
+# @name createTrip
+POST {{baseUrl}}/trips
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "name": "European Adventure 2026",
+    "description": "A magical journey through historic European cities",
+    "start_date": "2026-06-15",
+    "end_date": "2026-06-30",
+    "total_budget": 5000,
+    "currency_code": "USD",
+    "traveler_count": 2,
+    "is_public": false
+}
+
+### 3.2 Get All Trips
+GET {{baseUrl}}/trips
+Authorization: Bearer {{accessToken}}
+
+### 3.3 Get Single Trip with Details
+GET {{baseUrl}}/trips/{{tripId}}
+Authorization: Bearer {{accessToken}}
+
+### 3.4 Update Trip
+PUT {{baseUrl}}/trips/{{tripId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "name": "European Adventure 2026 - Updated",
+    "total_budget": 6000,
+    "status": "planning"
+}
+
+### 3.5 Duplicate Trip
+POST {{baseUrl}}/trips/{{tripId}}/duplicate
+Authorization: Bearer {{accessToken}}
+
+###############################################
+# 4. TRIP STOPS (Cities)
+###############################################
+
+### 4.1 Add Stop to Trip (Paris)
+# @name addStop
+POST {{baseUrl}}/trips/{{tripId}}/stops
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "city_id": 1,
+    "arrival_date": "2026-06-15",
+    "departure_date": "2026-06-18",
+    "accommodation_budget": 450,
+    "notes": "Staying near Eiffel Tower"
+}
+
+### 4.2 Add Another Stop (Rome)
+POST {{baseUrl}}/trips/{{tripId}}/stops
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "city_id": 2,
+    "arrival_date": "2026-06-18",
+    "departure_date": "2026-06-22",
+    "accommodation_budget": 400,
+    "transport_budget": 120,
+    "notes": "Colosseum day trip"
+}
+
+### 4.3 Update Stop
+PUT {{baseUrl}}/trips/{{tripId}}/stops/{{stopId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "accommodation_name": "Hotel Le Marais",
+    "accommodation_address": "123 Rue de Rivoli, Paris",
+    "transport_mode": "train"
+}
+
+### 4.4 Reorder Stops
+PUT {{baseUrl}}/trips/{{tripId}}/stops/reorder
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "order": [
+        { "stopId": 2, "orderIndex": 1 },
+        { "stopId": 1, "orderIndex": 2 }
+    ]
+}
+
+###############################################
+# 5. ACTIVITIES
+###############################################
+
+### 5.1 Add Activity to Stop
+POST {{baseUrl}}/trips/{{tripId}}/stops/{{stopId}}/activities
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "custom_activity_name": "Eiffel Tower Visit",
+    "scheduled_date": "2026-06-16",
+    "scheduled_time": "10:00",
+    "duration_minutes": 180,
+    "estimated_cost": 35,
+    "notes": "Book skip-the-line tickets"
+}
+
+### 5.2 Search Activities by City
+GET {{baseUrl}}/activities?city_id=1&category=sightseeing
+Authorization: Bearer {{accessToken}}
+
+###############################################
+# 6. BUDGET
+###############################################
+
+### 6.1 Get Trip Budget Overview
+GET {{baseUrl}}/budgets/trip/{{tripId}}
+Authorization: Bearer {{accessToken}}
+
+### 6.2 Get Full Budget Calculation
+GET {{baseUrl}}/budgets/trip/{{tripId}}/calculate
+Authorization: Bearer {{accessToken}}
+
+### 6.3 Get Budget Suggestions
+GET {{baseUrl}}/budgets/trip/{{tripId}}/suggestions
+Authorization: Bearer {{accessToken}}
+
+### 6.4 Auto-Allocate Budget
+POST {{baseUrl}}/budgets/trip/{{tripId}}/auto-allocate
+Authorization: Bearer {{accessToken}}
+
+### 6.5 Add Expense
+POST {{baseUrl}}/budgets/trip/{{tripId}}/expenses
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "description": "Train tickets Paris to Rome",
+    "amount": 120,
+    "expense_date": "2026-06-18",
+    "category": "transport",
+    "payment_method": "credit_card"
+}
+
+### 6.6 Get All Expenses
+GET {{baseUrl}}/budgets/trip/{{tripId}}/expenses
+Authorization: Bearer {{accessToken}}
+
+### 6.7 Get Budget Analytics
+GET {{baseUrl}}/budgets/trip/{{tripId}}/analytics
+Authorization: Bearer {{accessToken}}
+
+###############################################
+# 7. CITIES SEARCH
+###############################################
+
+### 7.1 Search Cities
+GET {{baseUrl}}/cities?search=paris
+Authorization: Bearer {{accessToken}}
+
+### 7.2 Get Popular Cities
+GET {{baseUrl}}/cities/popular?limit=10
+Authorization: Bearer {{accessToken}}
+
+### 7.3 Get City by ID
+GET {{baseUrl}}/cities/1
+Authorization: Bearer {{accessToken}}
+
+###############################################
+# 8. AI FEATURES
+###############################################
+
+### 8.1 Generate Itinerary Suggestions
+POST {{baseUrl}}/ai/itinerary/suggest
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "destinations": ["Paris", "Rome", "Barcelona"],
+    "startDate": "2026-06-15",
+    "endDate": "2026-06-30",
+    "travelers": 2,
+    "budget": 5000,
+    "interests": ["history", "food", "art"],
+    "travelStyle": "moderate"
+}
+
+### 8.2 Optimize City Order
+POST {{baseUrl}}/ai/itinerary/optimize-order
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "cities": [
+        { "name": "Paris", "country": "France" },
+        { "name": "Barcelona", "country": "Spain" },
+        { "name": "Rome", "country": "Italy" }
+    ]
+}
+
+### 8.3 Get Activity Recommendations
+POST {{baseUrl}}/ai/recommendations/activities
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "city": "Paris",
+    "country": "France",
+    "interests": ["art", "history"],
+    "budget": "mid-range",
+    "duration": "3 days"
+}
+
+### 8.4 Predict Trip Costs
+POST {{baseUrl}}/ai/budget/predict
+Content-Type: {{contentType}}
+
+{
+    "destination": "Tokyo, Japan",
+    "days": 7,
+    "travelers": 2,
+    "travelStyle": "mid-range"
+}
+
+### 8.5 Chat with AI Assistant
+POST {{baseUrl}}/ai/chat
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "message": "What are the best hidden gems to visit in Rome?",
+    "tripId": "{{tripId}}"
+}
+
+### 8.6 Generate Travel Tips
+POST {{baseUrl}}/ai/content/travel-tips
+Content-Type: {{contentType}}
+
+{
+    "destination": "Barcelona"
+}
+
+###############################################
+# 9. TRIP SHARING
+###############################################
+
+### 9.1 Create Share Link
+POST {{baseUrl}}/shares/trip/{{tripId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "permission_level": "view",
+    "expires_in_days": 30
+}
+
+### 9.2 Share with Email
+POST {{baseUrl}}/shares/trip/{{tripId}}/invite
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "email": "friend@example.com",
+    "permission_level": "edit",
+    "message": "Join me on this adventure!"
+}
+
+### 9.3 View Shared Trip (Public)
+GET {{baseUrl}}/shares/view/SHARE_TOKEN_HERE
+
+###############################################
+# QUICK TEST SEQUENCE
+###############################################
+# Run these in order to test the full workflow:
+# 1. Health Check
+# 2. Register (or Login if already registered)
+# 3. Create Trip
+# 4. Add Stops
+# 5. Add Activities
+# 6. Get Budget Calculation
+# 7. Test AI Features
+###############################################

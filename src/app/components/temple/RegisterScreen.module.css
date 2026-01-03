@@ -1,0 +1,347 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 50%, var(--bg-secondary) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.backgroundPattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 80% 30%, var(--teal-muted) 0%, transparent 40%),
+        radial-gradient(circle at 20% 70%, var(--accent-muted) 0%, transparent 40%);
+    opacity: 0.6;
+}
+
+.decorativeOrb1 {
+    position: absolute;
+    top: -150px;
+    left: -150px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--teal-muted) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(60px);
+}
+
+.decorativeOrb2 {
+    position: absolute;
+    bottom: -200px;
+    right: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-muted) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(60px);
+}
+
+.registerCard {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border);
+}
+
+.registerCard::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 50%, var(--violet) 100%);
+    border-radius: calc(var(--radius-xl) + 1px);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.registerCard:hover::before {
+    opacity: 0.15;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.logoIcon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 100%);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-inverse);
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.25);
+}
+
+.logoText {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+}
+
+.divider {
+    position: relative;
+    height: 1px;
+    background: var(--border);
+    margin: var(--space-xl) 0;
+}
+
+.dividerOrnament {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-card);
+    padding: 0 var(--space-md);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.inputRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+.inputGroup {
+    position: relative;
+}
+
+.label {
+    position: absolute;
+    left: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: all var(--transition-fast);
+    background: transparent;
+}
+
+.labelActive {
+    top: 0;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--teal);
+    background: var(--bg-card);
+    padding: 0 var(--space-xs);
+}
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.inputIcon {
+    position: absolute;
+    left: var(--space-md);
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+
+.focused .inputIcon {
+    color: var(--teal);
+}
+
+.input {
+    width: 100%;
+    padding: var(--space-md) var(--space-md) var(--space-md) 44px;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.input::placeholder {
+    color: transparent;
+}
+
+.focused .input::placeholder {
+    color: var(--text-light);
+}
+
+.input:focus {
+    border-color: var(--teal);
+    background: var(--bg-primary);
+    box-shadow: 0 0 0 3px var(--teal-muted);
+}
+
+.togglePassword {
+    position: absolute;
+    right: var(--space-md);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: var(--space-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast);
+}
+
+.togglePassword:hover {
+    color: var(--teal);
+}
+
+.checkboxGroup {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.checkboxLabel {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.checkboxLabel a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.checkboxLabel a:hover {
+    text-decoration: underline;
+}
+
+.submitButton {
+    position: relative;
+    width: 100%;
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-inverse);
+    background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.25);
+    transition: all var(--transition-base);
+    margin-top: var(--space-sm);
+}
+
+.submitButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
+}
+
+.buttonGlow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.submitButton:hover .buttonGlow {
+    transform: translateX(100%);
+}
+
+.loginSection {
+    text-align: center;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+}
+
+.loginText {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.loginLink {
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.loginLink:hover {
+    color: var(--accent-dark);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: var(--space-md);
+    }
+
+    .registerCard {
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .inputRow {
+        grid-template-columns: 1fr;
+    }
+}

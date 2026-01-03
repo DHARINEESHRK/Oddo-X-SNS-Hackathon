@@ -1,0 +1,57 @@
+/* GlobeTrotter Design System - Enhanced Premium UI */
+:root {
+  /* Color Palette */
+  --gt-primary: #3B82F6;
+  --gt-primary-dark: #2563EB;
+  --gt-secondary: #8B5CF6;
+  --gt-secondary-dark: #7C3AED;
+  --gt-accent: #10B981;
+  --gt-warning: #F59E0B;
+  --gt-error: #EF4444;
+  --gt-background: #F9FAFB;
+  --gt-surface: #FFFFFF;
+  --gt-text-primary: #111827;
+  --gt-text-secondary: #6B7280;
+  --gt-border: #D1D5DB;
+  
+  /* Enhanced Gradients */
+  --gt-primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gt-secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gt-success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  --gt-hero-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  
+  /* Glass Morphism */
+  --gt-glass-bg: rgba(255, 255, 255, 0.1);
+  --gt-glass-bg-solid: rgba(255, 255, 255, 0.7);
+  --gt-glass-border: rgba(255, 255, 255, 0.2);
+  --gt-glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);
+  
+  /* Enhanced Shadows */
+  --gt-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --gt-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --gt-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --gt-shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.07);
+  --gt-shadow-hard: 0 20px 60px rgba(0, 0, 0, 0.15);
+  --gt-shadow-glow: 0 0 20px rgba(102, 126, 234, 0.3);
+  
+  /* Animation Timing */
+  --gt-animation-timing: cubic-bezier(0.4, 0, 0.2, 1);
+  --gt-animation-duration-fast: 150ms;
+  --gt-animation-duration-normal: 300ms;
+  --gt-animation-duration-slow: 500ms;
+}
+
+@theme inline {
+  --color-gt-primary: var(--gt-primary);
+  --color-gt-primary-dark: var(--gt-primary-dark);
+  --color-gt-secondary: var(--gt-secondary);
+  --color-gt-secondary-dark: var(--gt-secondary-dark);
+  --color-gt-accent: var(--gt-accent);
+  --color-gt-warning: var(--gt-warning);
+  --color-gt-error: var(--gt-error);
+  --color-gt-background: var(--gt-background);
+  --color-gt-surface: var(--gt-surface);
+  --color-gt-text-primary: var(--gt-text-primary);
+  --color-gt-text-secondary: var(--gt-text-secondary);
+  --color-gt-border: var(--gt-border);
+}

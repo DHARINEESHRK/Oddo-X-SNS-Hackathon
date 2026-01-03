@@ -1,0 +1,428 @@
+.container {
+    padding: calc(72px + var(--space-2xl)) var(--space-xl) var(--space-2xl);
+    min-height: 100vh;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.tripInfo {
+    flex: 1;
+}
+
+.tripTag {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.tripName {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: var(--space-sm) 0;
+    letter-spacing: -0.02em;
+}
+
+.tripMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.actionButton:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.primaryAction {
+    color: var(--text-inverse);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.primaryAction:hover {
+    background: var(--accent-dark);
+    color: var(--text-inverse);
+}
+
+/* Budget Summary */
+.budgetSummary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.budgetCard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-right: var(--space-xl);
+    border-right: 1px solid var(--border);
+}
+
+.budgetIcon {
+    color: var(--accent);
+}
+
+.budgetInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.budgetLabel {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.budgetValue {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.budgetBreakdown {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.breakdownItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.breakdownDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Timeline */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.dayCard {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.dayCard:hover {
+    border-color: var(--accent-muted);
+}
+
+.dayHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.dayHeader:hover {
+    background: var(--bg-secondary);
+}
+
+.dayHeaderExpanded {
+    border-bottom: 1px solid var(--border);
+}
+
+.dayNumber {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border-radius: var(--radius-md);
+    color: var(--text-inverse);
+}
+
+.dayNumber span {
+    font-family: var(--font-body);
+    font-size: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+}
+
+.dayNumber strong {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.dayInfo {
+    flex: 1;
+}
+
+.dayDate {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.dayTitle {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 2px;
+}
+
+.dayBudget {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--accent-muted);
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.expandIcon {
+    color: var(--text-muted);
+}
+
+/* Activities */
+.dayActivities {
+    overflow: hidden;
+}
+
+.activitiesContent {
+    padding: var(--space-md);
+}
+
+.activityItem {
+    display: flex;
+    gap: var(--space-md);
+    padding-bottom: var(--space-md);
+}
+
+.activityItem:last-child {
+    padding-bottom: 0;
+}
+
+.activityTimeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 70px;
+    flex-shrink: 0;
+}
+
+.activityTime {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.activityDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: var(--space-xs);
+    box-shadow: 0 0 0 3px var(--bg-card);
+}
+
+.activityLine {
+    flex: 1;
+    width: 2px;
+    background: var(--border);
+    margin-top: var(--space-xs);
+    min-height: 30px;
+}
+
+.activityContent {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-sm);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.activityContent:hover {
+    background: var(--accent-muted);
+}
+
+.activityIcon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.activityText {
+    flex: 1;
+}
+
+.activityName {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.activityType {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.activityCost {
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+/* View More */
+.viewMore {
+    text-align: center;
+    margin-top: var(--space-xl);
+}
+
+.viewMoreText {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+}
+
+.viewMoreButton {
+    padding: var(--space-sm) var(--space-xl);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: transparent;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.viewMoreButton:hover {
+    color: var(--text-inverse);
+    background: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: calc(72px + var(--space-lg)) var(--space-md) var(--space-lg);
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .headerActions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .budgetSummary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .budgetCard {
+        padding-right: 0;
+        border-right: none;
+        padding-bottom: var(--space-md);
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+    }
+
+    .activityTimeline {
+        width: 50px;
+    }
+}
