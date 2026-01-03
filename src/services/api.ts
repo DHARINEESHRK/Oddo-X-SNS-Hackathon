@@ -119,33 +119,37 @@ export async function apiRequest<T>(
             headers
         });
 
-        // Handle token expiration
-        if (response.status === 401) {
-            const data = await response.json();
-            if (data.code === 'TOKEN_EXPIRED') {
-                const newToken = await refreshAccessToken();
-                if (newToken) {
-                    // Retry request with new token
-                    headers['Authorization'] = `Bearer ${newToken}`;
-                    response = await fetch(url, {
-                        ...options,
-                        headers
-                    });
-                } else {
-                    // Redirect to login
-                    window.location.href = '/';
-                    return { success: false, message: 'Session expired' };
-                }
-            }
+        // Parse response body once
+        let responseData: any;
+        try {
+            responseData = await response.json();
+        } catch (err) {
+            responseData = null;
         }
 
-        const responseData = await response.json();
+        // Handle token expiration (use parsed body)
+        if (response.status === 401 && responseData && responseData.code === 'TOKEN_EXPIRED') {
+            const newToken = await refreshAccessToken();
+            if (newToken) {
+                // Retry request with new token
+                headers['Authorization'] = `Bearer ${newToken}`;
+                response = await fetch(url, {
+                    ...options,
+                    headers
+                });
+                responseData = await response.json();
+            } else {
+                // Redirect to login
+                window.location.href = '/';
+                return { success: false, message: 'Session expired' };
+            }
+        }
 
         if (!response.ok) {
             return {
                 success: false,
-                message: responseData.message || 'Request failed',
-                errors: responseData.errors
+                message: (responseData && responseData.message) || 'Request failed',
+                errors: responseData && responseData.errors
             };
         }
 

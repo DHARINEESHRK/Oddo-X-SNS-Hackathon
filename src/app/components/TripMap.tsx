@@ -12,8 +12,7 @@ import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
-// @ts-ignore
-delete L.Icon.Default.prototype._getIconUrl;
+delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
     iconRetinaUrl: markerIcon2x,
     iconUrl: markerIcon,
@@ -79,7 +78,7 @@ function FitBounds({ stops }: { stops: TripStop[] }) {
         if (stops.length === 0) return;
 
         const bounds = L.latLngBounds(
-            stops.map(stop => [stop.latitude, stop.longitude] as L.LatLngTuple)
+            stops.map(stop => [stop.latitude, stop.longitude] as [number, number])
         );
 
         map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
@@ -89,7 +88,7 @@ function FitBounds({ stops }: { stops: TripStop[] }) {
 }
 
 // Animated route line
-function AnimatedRoute({ positions }: { positions: L.LatLngTuple[] }) {
+function AnimatedRoute({ positions }: { positions: [number, number][] }) {
     const map = useMap();
     const lineRef = useRef<L.Polyline | null>(null);
 
@@ -187,12 +186,12 @@ export function TripMap({
 
     // Calculate route positions
     const routePositions = useMemo(() =>
-        sortedStops.map(stop => [stop.latitude, stop.longitude] as L.LatLngTuple),
+        sortedStops.map(stop => [stop.latitude, stop.longitude] as [number, number]),
         [sortedStops]
     );
 
     // Default center (world view)
-    const defaultCenter: L.LatLngTuple = sortedStops.length > 0
+    const defaultCenter: [number, number] = sortedStops.length > 0
         ? [sortedStops[0].latitude, sortedStops[0].longitude]
         : [20, 0];
 

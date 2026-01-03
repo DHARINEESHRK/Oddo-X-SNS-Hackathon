@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Eye, EyeOff, Mail, Lock, Globe, Loader2, AlertCircle } from 'lucide-react';
 // @ts-ignore
 import styles from './LoginScreen.module.css';
+import { useAuth } from '../../../contexts/AuthContext'; // <-- added
 
 interface LoginScreenProps {
     onLogin: () => void;
@@ -18,6 +19,7 @@ export function LoginScreen({ onLogin, onSwitchToRegister }: LoginScreenProps) {
     const [focusedField, setFocusedField] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const { login } = useAuth(); // <-- use context
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -32,26 +34,11 @@ export function LoginScreen({ onLogin, onSwitchToRegister }: LoginScreenProps) {
         setIsLoading(true);
 
         try {
-            const response = await fetch(`${API_BASE_URL}/auth/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
-
-            const data = await response.json();
-
-            if (data.success) {
-                // Store tokens
-                localStorage.setItem('accessToken', data.data.accessToken);
-                localStorage.setItem('refreshToken', data.data.refreshToken);
-                localStorage.setItem('user', JSON.stringify(data.data.user));
+            const result = await login(email, password); // <-- use centralized login
+            if (result.success) {
                 onLogin();
             } else {
-                if (data.errors && Array.isArray(data.errors)) {
-                    setError(data.errors.map((e: any) => e.msg).join(', '));
-                } else {
-                    setError(data.message || 'Invalid email or password');
-                }
+                setError(result.message || 'Invalid email or password');
             }
         } catch (err) {
             console.error('Login error:', err);

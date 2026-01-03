@@ -13,6 +13,7 @@ import { CommunityPage } from './components/temple/CommunityPage';
 import { AdminDashboard } from './components/temple/AdminDashboard';
 import { Navigation } from './components/temple/Navigation';
 import { AIChatAssistant } from './components/ai/AIChatAssistant';
+import { AuthProvider, useAuth } from '../contexts/AuthContext';
 
 type Screen =
   | 'login'
@@ -27,82 +28,39 @@ type Screen =
   | 'community'
   | 'admin';
 
-const pageVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -20 }
-};
-
-const pageTransition = {
-  duration: 0.4,
-  ease: 'easeInOut' as const
-};
-
-export default function App() {
+function MainApp() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('login');
   const [screenParams, setScreenParams] = useState<any>({});
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
   const [userName, setUserName] = useState('');
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  // Check for existing auth on mount
   useEffect(() => {
-    const checkAuth = () => {
-      const token = localStorage.getItem('accessToken');
-      const userStr = localStorage.getItem('user');
+    if (user) setUserName(user.full_name || 'Traveler');
+  }, [user]);
 
-      if (token && userStr) {
-        try {
-          const user = JSON.parse(userStr);
-          setUserName(user.full_name || 'Traveler');
-          setIsLoggedIn(true);
-          setCurrentScreen('home');
-        } catch {
-          // Invalid user data
-          localStorage.clear();
-        }
-      }
-      setIsCheckingAuth(false);
-    };
-
-    checkAuth();
-  }, []);
+  useEffect(() => {
+    if (isAuthenticated) setCurrentScreen('home');
+    else if (currentScreen !== 'register') setCurrentScreen('login');
+  }, [isAuthenticated]);
 
   const handleLogin = () => {
-    const userStr = localStorage.getItem('user');
-    if (userStr) {
-      try {
-        const user = JSON.parse(userStr);
-        setUserName(user.full_name || 'Traveler');
-      } catch {
-        setUserName('Traveler');
-      }
-    }
-    setIsLoggedIn(true);
     setCurrentScreen('home');
   };
 
-  const handleLogout = () => {
-    // Clear all auth data
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('user');
-    setIsLoggedIn(false);
+  const handleLogout = async () => {
+    await logout();
     setCurrentScreen('login');
   };
 
   const navigateTo = (screen: Screen, params?: any) => {
     setCurrentScreen(screen);
-    if (params) {
-      setScreenParams(params);
-    }
+    if (params) setScreenParams(params);
   };
 
   const authScreens = ['login', 'register'];
-  const showNavigation = isLoggedIn && !authScreens.includes(currentScreen);
+  const showNavigation = isAuthenticated && !authScreens.includes(currentScreen);
 
-  // Show loading while checking auth
-  if (isCheckingAuth) {
+  if (isLoading) {
     return (
       <div style={{
         minHeight: '100vh',
@@ -144,8 +102,12 @@ export default function App() {
           initial="initial"
           animate="animate"
           exit="exit"
-          variants={pageVariants}
-          transition={pageTransition}
+          variants={{
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            exit: { opacity: 0, y: -20 }
+          }}
+          transition={{ duration: 0.4, ease: 'easeInOut' as const }}
           style={{ minHeight: '100vh' }}
         >
           {currentScreen === 'login' && (
@@ -222,7 +184,15 @@ export default function App() {
       </AnimatePresence>
 
       {/* AI Chat Assistant - only show when logged in */}
-      {isLoggedIn && <AIChatAssistant />}
+      {isAuthenticated && <AIChatAssistant />}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <MainApp />
+    </AuthProvider>
   );
 }

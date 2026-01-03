@@ -140,7 +140,7 @@ export async function duplicateTrip(tripId: number): Promise<{ success: boolean;
  */
 export async function uploadTripCover(tripId: number, file: File): Promise<{ success: boolean; data?: { cover_image_url: string }; message?: string }> {
     const response = await uploadFile(`/trips/${tripId}/cover`, file, 'cover');
-    return response;
+    return response as { success: boolean; data?: { cover_image_url: string }; message?: string };
 }
 
 // ===================
